@@ -1,5 +1,11 @@
 # Tek cümleden iş
 
+[![15 saniyelik tanıtım videosu](tanitim.gif)](tanitim.mp4)
+
+**[Sesli videoyu izle (15 saniye)](tanitim.mp4)**
+
+Videodaki süre gerçek kayıttan alındı: proje fikrinin seçilmesinden ilk sürümün GitHub'da yayınlanmasına kadar 4 dakika 54 saniye geçti. Video ve müziği de Claude Code ile kodla üretildi.
+
 Tek cümlelik bir iş fikrini yapay zekâyla markaya, fiyat listesine, web sitesi taslağına ve dört haftalık plana çeviren web uygulaması.
 
 Örnek: "Kadıköy'de kahveci açacağım" yazılır, iş ekranda adım adım kurulur.
