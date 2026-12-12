@@ -1,5 +1,15 @@
 # Tek cümleden iş
 
+Tek cümlelik bir iş fikrini yapay zekâyla markaya, fiyat listesine, web sitesi taslağına ve dört haftalık plana çeviren web uygulaması.
+
+## [▶ Uygulamayı aç](https://buse-nur-kara.github.io/tek-cumleden-is/)
+
+[![Uygulamanın ekran görüntüsü](uygulama.jpg)](https://buse-nur-kara.github.io/tek-cumleden-is/)
+
+Açılan sayfada üç örnek fikirden birine basın, iş ekranda adım adım kurulsun. Bu tanıtım sürümündeki örnekler önceden hazırlanmıştır; kendi cümlenizle iş kurmak yapay zekâ bağlantısı ister.
+
+## 15 saniyede proje
+
 [![15 saniyelik tanıtım videosu](tanitim.gif)](tanitim.mp4)
 
 **[Sesli videoyu izle (15 saniye)](tanitim.mp4)**
@@ -11,8 +21,6 @@
 | Elle | 7.822 saniye | Hesap: 26.074 karakter, dakikada 200 vuruş. Yalnızca yazma süresi; düşünme, tasarım ve test hariç. |
 
 Video ve müziği de Claude Code ile kodla üretildi.
-
-Tek cümlelik bir iş fikrini yapay zekâyla markaya, fiyat listesine, web sitesi taslağına ve dört haftalık plana çeviren web uygulaması.
 
 Örnek: "Kadıköy'de kahveci açacağım" yazılır, iş ekranda adım adım kurulur.
 
@@ -30,7 +38,10 @@ Tek cümlelik bir iş fikrini yapay zekâyla markaya, fiyat listesine, web sites
 Yapay zekâdan gelen metinler sayfaya kod olarak değil, düz yazı olarak eklenir.
 
 ## Çalıştırma
-`index.html` tarayıcıda açıldığında örnek iş ve hesaplayıcı çalışır. Yeni iş kurma özelliği, sayfa Claude üzerinde yapay zekâ izniyle (`sample`) yayınlandığında çalışır. Depoda API anahtarı yoktur.
+- **Tanıtım sürümü:** [buse-nur-kara.github.io/tek-cumleden-is/](https://buse-nur-kara.github.io/tek-cumleden-is/) adresinde örnek işler ve hesaplayıcı çalışır.
+- **Yapay zekâlı sürüm:** Sayfa Claude üzerinde yapay zekâ izniyle (`sample`) yayınlandığında her cümleden yeni iş kurar.
+
+Depoda API anahtarı yoktur.
 
 ## Sınırlar
 Fiyat ve giderler yapay zekânın varsayımıdır, yatırım kararı için tek başına kullanılmamalıdır. Vergi hesaba dahil değildir. İsim kullanılmadan önce marka tescili kontrol edilmelidir.

@@ -56,6 +56,7 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--a
 .plan ul{margin:8px 0 0;padding-left:20px}
 .gel{animation:gel .5s both}@keyframes gel{from{opacity:0;transform:translateY(14px)}}
 small{display:block;font-size:15px;margin-top:14px;max-width:72ch}
+.tanitim #form2,.tanitim #istekler,.tanitim h2{display:none}
 #kepenk{transition:transform .7s}
 @media(min-width:760px){.marka{grid-template-columns:150px 1fr;align-items:center}.liste{grid-template-columns:1fr 1fr}.hesap,.risk{grid-template-columns:1fr 1fr}.plan{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:560px){.kahraman svg{display:none}}
@@ -152,9 +153,31 @@ site:{baslik:"Vapurun kalkmasına 6 dakika var",metin:"Yoldayken sipariş ver, k
 hesap:{sepet:220,maliyet:70,kira:75000,personel:95000,diger:30000,kurulum:900000,gun:30},
 plan:[["Yeri doğrula",["Üç dükkânın önünde sabah geçen kişiyi say","Kira sözleşmesini uzmana kontrol ettir","İki kavurucudan fiyat al"]],["Dükkânı hazırla",["Ruhsat başvurusunu yap","Kahve ekipmanını kirala ya da satın al","Tabela ve bardakları sipariş et"]],["Tadına baktır",["30 kişilik deneme günü yap","En çok seçilen 6 ürünü belirle","Bir barista işe al"]],["Kapıyı aç",["07.00'de vapur saatinde aç","İlk 100 müşteriye sadakat kartı ver","Günlük satışı başabaş sayısıyla karşılaştır"]]].map(([baslik,isler],i)=>({hafta:i+1,baslik,isler})),
 risk:[{risk:"Çevrede çok sayıda kahveci var",onlem:"Menüyü değil hızı sat: vapur saatine yetişen ön sipariş."},{risk:"Hafta sonu yolcu sayısı düşebilir",onlem:"Hafta sonu için paket kahve ve kahvaltı seti dene."}]};
+// Yapay zekâ bağlantısı olmayan herkese açık sürümde örnek düğmelerinin kurduğu hazır işler
+const is=(marka,urun,site,hesap,plan,risk)=>[{t:"marka",...marka},...urun.map(([ad,aciklama,fiyat,maliyet])=>({t:"urun",ad,aciklama,fiyat,maliyet})),{t:"site",...site},{t:"hesap",...hesap},...plan.map(([baslik,...isler])=>({t:"plan",baslik,isler})),...risk.map(([risk,onlem])=>({t:"risk",risk,onlem}))];
+const HAZIR={
+"Moda'da kedi dostu kitapçı":is({ad:"Kuyruklu Raf",slogan:"Kedinin seçtiği kitaplar",neden:"Hem raftaki sırayı hem dükkânın kedisini tek adda buluşturuyor.",hedef:"Moda'da yaşayan okurlar ve kedi severler",simge:"pati",sekil:"daire",font:"Fredoka",ana:"#4a2f6b",vurgu:"#ffc94d",zemin:"#f6f1fb"},
+[["Sürpriz kitap paketi","Üç ipucuyla seçilen, kâğıda sarılı kitap",320,190],["Mırıltı köşesi","Bir saat okuma ve sıcak içecek",180,45],["İkinci pati rafı","Elden geçirilmiş ikinci el kitap",140,60],["Kedili ayraç","Moda'lı çizerden numaralı baskı",60,15],["Aylık okur üyeliği","Her ay bir kitap ve buluşma",450,230],["Mama ortağı bez çanta","Gelirinin bir kısmı mahalle kedilerine",260,110]],
+{baslik:"Bugün kucağına hangi kitap oturacak?",metin:"Ruh hâlini yaz, sana üç kitap ayıralım.",dugme:"Kitabımı bul",hikaye:"Mahallenin kedileriyle aynı saatte açılıyoruz. Acele eden okuru değil, oturup kalanı seviyoruz."},
+{sepet:290,maliyet:150,kira:60000,personel:55000,diger:18000,kurulum:650000,gun:26},
+[["Mahalleyi dinle","Moda'da 30 okurla konuş","İki dükkânın kirasını karşılaştır","Kedi bakımı için veterinere danış"],["Rafları kur","Dağıtımcıyla iade şartını konuş","İlk 600 kitabı seç","Kedilere kapalı bir oda ayır"],["Deneme buluşması","20 kişilik okuma akşamı yap","Sürpriz paketleri dene","Üyelik fiyatını sor"],["Açılış haftası","Kapıyı kitap takasıyla aç","İlk 50 üyeye ayraç ver","Günlük satışı başabaşla karşılaştır"]],
+[["Kedi alerjisi olan müşteri giremeyebilir","Kedisiz bir raf alanı ve kapıda teslim sun."],["Kitapta kâr payı düşüktür","Üyelik, etkinlik ve hediyelikle geliri çeşitlendir."]]),
+"Evden özel gün pastası":is({ad:"Üfle Dilek",slogan:"Mumdan önce hikâyesi gelir",neden:"Pastanın en çok beklenen anını, mumu üflemeyi anlatıyor.",hedef:"Çocuğuna ve sevdiklerine kişiye özel pasta isteyenler",simge:"yildiz",sekil:"damla",font:"Playfair Display",ana:"#8c1c4b",vurgu:"#ffb3c7",zemin:"#fff3f6"},
+[["Hikâyeli pasta","Kişinin anısından tasarlanan 10 kişilik pasta",1900,700],["Minik dilek","İki kişilik kutlama pastası",650,230],["Harf kurabiye kutusu","İsme özel 12 kurabiye",480,160],["Çocuk atölye kutusu","Evde süslenen 6 kek",560,210],["Ofis kutlaması","20 dilimlik sade pasta",2400,950],["Son dakika pastası","Aynı gün hazır, tek çeşit",850,300]],
+{baslik:"Bize onu anlat, pastasını biz çizelim",metin:"Üç soruya cevap ver, taslağın aynı gün gelsin.",dugme:"Hikâyemi anlat",hikaye:"Her pasta bir anıyla başlar. Günde az sayıda yaparız, her birinin adını biliriz."},
+{sepet:1300,maliyet:480,kira:0,personel:0,diger:14000,kurulum:90000,gun:22},
+[["İzinleri öğren","Evden gıda üretimi şartlarını belediyeye ve tarım müdürlüğüne sor","Vergi durumunu mali müşavire danış","Malzeme maliyetini tart"],["Altı pastayı seç","Tarifleri üçer kez dene","Pişme ve süsleme süresini ölç","Fotoğrafları gün ışığında çek"],["On deneme siparişi","Tanıdık olmayan 10 kişiye sat","Teslimatta bozulmayı kontrol et","Yorumları yaz"],["Siparişi aç","Günlük pasta sınırı koy","Yarı ödemeyi önceden al","Haftalık kârı hesapla"]],
+[["Sıcakta teslimatta pasta bozulabilir","Yakın bölge seç, yazın dayanıklı krema kullan."],["Özel siparişte geri dönüş uzayabilir","Tek düzeltme hakkı ver ve bunu baştan yaz."]]),
+"Mermerden ev aksesuarı markası":is({ad:"Damar",slogan:"Taşın içinden çıkan çizgi",neden:"Her mermerin kendine özgü damarı, her ürünün tek olmasını anlatıyor.",hedef:"Evine az ama kalıcı parça alan 28-45 yaş",simge:"tas",sekil:"baklava",font:"Unbounded",ana:"#24382f",vurgu:"#e58b5b",zemin:"#f5f5f2"},
+[["Sabah tepsisi","Yuvarlak, mantar tabanlı mermer tepsi",1250,480],["Tek çiçek vazo","Masif parçadan oyulmuş",890,330],["İkiz mumluk","Aynı taştan kesilen iki parça",760,270],["Kitap desteği","Kırık kenarlı, ağır çift",1400,520],["Bardak altlığı dörtlü","Damarları yan yana tamamlanır",680,230],["Peynir tahtası","Gıdaya uygun korumayla, soğuk kalır",1100,410]],
+{baslik:"Aynı damardan ikinci bir tane yok",metin:"Fotoğraftaki parça neyse kapına gelen de odur.",dugme:"Parçanı seç",hikaye:"Atölyede tezgâhtan artan taşları küçük ev eşyalarına çeviriyoruz. Her parçanın altına kesildiği günü yazıyoruz."},
+{sepet:1350,maliyet:500,kira:20000,personel:45000,diger:22000,kurulum:280000,gun:26},
+[["Artan taşı say","Atölyedeki parçaları ölç ve grupla","Üç ürünün kesim süresini ölç","Kargo için ağırlıkları yaz"],["İlk altı ürün","Her üründen beş tane üret","Gıdaya temas için koruyucuyu doğrula","Parçaları tek tek fotoğrafla"],["Kargoyu sına","Beş paketi farklı şehirlere gönder","Kırılanların paketini yenile","İade şartını yaz"],["Satışa çık","30 parçalık ilk seriyi aç","İki iç mimara örnek gönder","En çok sorulan ürünü çoğalt"]],
+[["Kargoda kırılma ürünün kârını siler","Köpük kalıp kullan, hasar payını fiyata ekle."],["Ağır ürünün kargosu pahalıdır","Önce 3 kilonun altındaki parçalarla başla."]])};
+const oynat=l=>async(_,{signal,onText})=>{let x="";for(const o of l){await new Promise(r=>setTimeout(r,380));if(signal.aborted)throw Error("durdu");x+=JSON.stringify(o)+"\n";onText({text:x})}return{text:x}};
 const ADIM=[["marka","Marka ve tabela hazırlanıyor"],["urun","Ürünler ve fiyatlar yazılıyor"],["site","Web sitesi tasarlanıyor"],["hesap","Maliyetler hesaplanıyor"],["plan","İlk ay planlanıyor"],["risk","Riskler aranıyor"]];
 const TOPLAM=15;
-let d=ORNEK,fikir="Kadıköy'de kahveci açacağım",gecmis=[],ctl=null,yz=null,ornek=true;
+let d=ORNEK,fikir="Kadıköy'de kahveci açacağım",gecmis=[],ctl=null,yz=null,bekliyor=!!window.claude,ornek=true;
 const bos=()=>({marka:null,urun:[],site:null,hesap:null,plan:[],risk:[]});
 const say=x=>(x.marka?1:0)+x.urun.length+(x.site?1:0)+(x.hesap?1:0)+x.plan.length+x.risk.length;
 const GRI={a:"#39424e",v:"#b9c0c9",z:"#eef0f2",ink:"#1b2027"};
@@ -218,17 +241,18 @@ Kalite:
 2 satır {"t":"risk","risk":"","onlem":""}`;
 const hata=e=>({not_granted:"Yapay zekâ izni verilmedi. Yeniden basıp izin verebilirsin.",rate_limited:"Kullanım sınırına ulaşıldı. Biraz bekleyip yeniden dene."})[e?.code]||"İş kurulamadı. Yeniden dene.";
 async function kur(f,istek){
- if(ctl)return;if(!yz){$("durum").textContent="Yapay zekâ bağlantısı hazır değil. Sayfayı claude.ai'de oturum açarak kullan.";scrollTo(0,0);return}
+ if(ctl)return;const hz=!yz&&!bekliyor&&!istek&&HAZIR[f],ai=yz||(hz&&oynat(hz));
+ if(!ai){$("durum").textContent=bekliyor?"Yapay zekâya bağlanılıyor, birkaç saniye sonra yeniden bas.":"Bu tanıtım sürümünde yapay zekâ bağlantısı yok. Yukarıdaki üç hazır fikirden birine bas.";scrollTo(0,0);return}
  const c=ctl=new AbortController(),eski={d,fikir,ornek},t0=Date.now();
- d=bos();fikir=f;ornek=false;sifirla();$("kur").disabled=$("uygula").disabled=true;$("dur").hidden=false;scrollTo({top:0,behavior:"smooth"});ciz(true);
+ d=bos();fikir=f;ornek=!!hz;sifirla();$("kur").disabled=$("uygula").disabled=true;$("dur").hidden=false;scrollTo({top:0,behavior:"smooth"});ciz(true);
  const yaz=()=>{const n=say(d),a=!d.marka?0:d.urun.length<6?1:!d.site?2:!d.hesap?3:d.plan.length<4?4:5;$("durum").textContent=`${ADIM[a][1]}… ${Math.round((Date.now()-t0)/1000)} sn`};yaz();const sayac=setInterval(yaz,1000);
  const geri=m=>{({d,fikir,ornek}=eski);sifirla();ciz();$("durum").textContent=m};
  try{
-  const s=await yz(istem(f,istek?eski.d:null,istek),{signal:c.signal,cache:false,onText:({text})=>{const x=oku(text);if(say(x)>say(d)){d=x;ciz(true);yaz()}}});
+  const s=await ai(istem(f,istek?eski.d:null,istek),{signal:c.signal,cache:false,onText:({text})=>{const x=oku(text);if(say(x)>say(d)){d=x;ciz(true);yaz()}}});
   clearInterval(sayac);d=oku(s.text,true);
   if(/"t"\s*:\s*"ret"/.test(s.text))geri("Bu fikir için iş kuramıyorum. Başka bir fikir dene.");
   else if(!d.marka||!d.hesap||d.urun.length<3)geri(hata());
-  else{gecmis.push(eski);ciz();hesapYaz();$("durum").textContent=`${d.marka.ad}, ${Math.round((Date.now()-t0)/1000)} saniyede kuruldu.`;if(istek)$("istek").value=""}
+  else{gecmis.push(eski);ciz();hesapYaz();$("durum").textContent=hz?`${d.marka.ad} kuruldu. Bu, önceden hazırlanmış bir örnek.`:`${d.marka.ad}, ${Math.round((Date.now()-t0)/1000)} saniyede kuruldu.`;if(istek)$("istek").value=""}
  }catch(e){clearInterval(sayac);geri(c.signal.aborted?"Durduruldu, önceki sürüm geri geldi.":hata(e))}
  clearInterval(sayac);ctl=null;$("kur").disabled=$("uygula").disabled=false;$("dur").hidden=true;$("geriAl").disabled=!gecmis.length;
 }
@@ -241,5 +265,5 @@ const dugme=(yer,l,f)=>l.forEach(x=>{const b=document.createElement("button");b.
 dugme("ornekler",["Moda'da kedi dostu kitapçı","Evden özel gün pastası","Mermerden ev aksesuarı markası"],x=>{$("fikir").value=x;kur(x)});
 dugme("istekler",["Daha lüks olsun","Öğrenciye uygun fiyat","İsmi değiştir","Dükkânsız, internetten satsın"],x=>{$("istek").value=x;kur(fikir,x)});
 ciz();hesapYaz();
-(async()=>{try{yz=await window.claude?.use("sample")??null}catch{}})();
+(async()=>{try{yz=await window.claude?.use("sample")??null}catch{}bekliyor=false;if(!yz)$("degis").classList.add("tanitim")})();
 }</script></body></html>
