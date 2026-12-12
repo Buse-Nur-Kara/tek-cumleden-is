@@ -4,7 +4,13 @@
 
 **[Sesli videoyu izle (15 saniye)](tanitim.mp4)**
 
-Videodaki süre gerçek kayıttan alındı: proje fikrinin seçilmesinden ilk sürümün GitHub'da yayınlanmasına kadar 4 dakika 54 saniye geçti. Video ve müziği de Claude Code ile kodla üretildi.
+### Videodaki rakamlar
+| | Süre | Nasıl bulundu? |
+|---|---|---|
+| Yapay zekâyla | 294 saniye | Ölçüm: fikrin seçilmesinden ilk sürümün GitHub'da yayınlanmasına kadar. Tasarım ve test dahil. |
+| Elle | 7.822 saniye | Hesap: 26.074 karakter, dakikada 200 vuruş. Yalnızca yazma süresi; düşünme, tasarım ve test hariç. |
+
+Video ve müziği de Claude Code ile kodla üretildi.
 
 Tek cümlelik bir iş fikrini yapay zekâyla markaya, fiyat listesine, web sitesi taslağına ve dört haftalık plana çeviren web uygulaması.
 
